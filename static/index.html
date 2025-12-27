@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPY-AGENT | Deepfake Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="system-name">🕵️ SPY-AGENT</h1>
+                <p class="system-tagline">Agentic AI Deepfake Detection System</p>
+                <div class="status-badges">
+                    <span class="badge badge-edge">⚡ Edge Inference Mode</span>
+                    <span class="badge badge-offline">🔒 No Cloud Upload</span>
+                    <span class="badge badge-status" id="systemStatus">● Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section card">
+                <h2>Video Upload & Analysis</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="videoInput" accept="video/*" hidden>
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p class="upload-text">Click to upload or drag and drop</p>
+                        <p class="upload-hint">Supports: MP4, AVI, MOV, MKV, WEBM (Max 500MB)</p>
+                        <button class="btn btn-primary" type="button" onclick="event.stopPropagation(); document.getElementById('videoInput').click();">
+                            Select Video
+                        </button>
+                    </div>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Uploading...</p>
+                </div>
+            </section>
+
+            <!-- Analysis Results -->
+            <div id="resultsContainer" style="display: none;">
+                <!-- Detection Result -->
+                <section class="result-section card">
+                    <h2>Detection Result</h2>
+                    <div class="result-display" id="resultDisplay">
+                        <div class="result-badge" id="resultBadge">
+                            <span class="result-label">Classification</span>
+                            <span class="result-value" id="resultValue">-</span>
+                        </div>
+                        <div class="confidence-display">
+                            <span class="confidence-label">Confidence Score</span>
+                            <div class="confidence-bar-container">
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidenceFill"></div>
+                                </div>
+                                <span class="confidence-text" id="confidenceText">0%</span>
+                            </div>
+                        </div>
+                        <div class="risk-display">
+                            <span class="risk-label">Risk Level</span>
+                            <span class="risk-badge" id="riskBadge">-</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Agent Analysis -->
+                <section class="analysis-section card">
+                    <h2>Agent Analysis</h2>
+                    <div class="analysis-grid" id="analysisGrid">
+                        <!-- Analysis items will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Explainable AI Insights -->
+                <section class="insights-section card">
+                    <h2>Explainable AI Insights</h2>
+                    <div class="insights-container" id="insightsContainer">
+                        <!-- Insights will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Compression Awareness -->
+                <section class="compression-section card">
+                    <h2>Compression Awareness</h2>
+                    <div class="compression-info" id="compressionInfo">
+                        <!-- Compression info will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Agent Decision & Action -->
+                <section class="action-section card">
+                    <h2>Agent Decision & Action</h2>
+                    <div class="action-content">
+                        <div class="reasoning-box">
+                            <h3>Decision Reasoning</h3>
+                            <p id="reasoningText">-</p>
+                        </div>
+                        <div class="alerts-box" id="alertsBox">
+                            <h3>Alerts</h3>
+                            <div id="alertsList"></div>
+                        </div>
+                        <div class="suggestions-box">
+                            <h3>Suggested Next Steps</h3>
+                            <ul id="suggestionsList"></ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Learning Memory Panel -->
+            <section class="memory-section card">
+                <h2>Learning Memory Panel</h2>
+                <div class="memory-content" id="memoryContent">
+                    <div class="memory-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Analyses</span>
+                            <span class="stat-value" id="totalAnalyses">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Learning Rate</span>
+                            <span class="stat-value" id="learningRate">0%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Average Confidence</span>
+                            <span class="stat-value" id="avgConfidence">0%</span>
+                        </div>
+                    </div>
+                    <div class="memory-breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Deepfake Detections</span>
+                            <span class="breakdown-value" id="deepfakeCount">0</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Real Videos</span>
+                            <span class="breakdown-value" id="realCount">0</span>
+                        </div>
+                    </div>
+                    <div class="memory-improvements" id="improvementsList">
+                        <h3>Recent Improvements</h3>
+                        <p class="no-improvements">No improvements yet. System will learn as more videos are analyzed.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>SPY-AGENT v1.0.0 | Suhana | Mahek | Saniya | Agentic AI | Deepfake Detection</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
